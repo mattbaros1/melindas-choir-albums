@@ -140,6 +140,11 @@
             line-height: 1.4;
             text-wrap: pretty;
         }
+        .album-year {
+            color: #c8b078;
+            white-space: nowrap;
+        }
+        .album-year::before { content: "· "; color: rgba(255, 255, 255, 0.35); }
         .footer {
             border-top: 1px solid rgba(255, 255, 255, 0.1);
             background-color: rgba(17, 24, 39, 0.8);
@@ -206,7 +211,8 @@
          *   2. Open https://itunes.apple.com/lookup?id=<ALBUM_ID> in a browser.
          *   3. Copy "collectionName" into title, and "artworkUrl100" into artwork,
          *      changing "100x100" in the artwork URL to "600x600".
-         *   4. Optional: add spotify: "https://open.spotify.com/album/<ID>" so the
+         *   4. Add year: (the release year, from "releaseDate" in the same lookup).
+         *   5. Optional: add spotify: "https://open.spotify.com/album/<ID>" so the
          *      Spotify toggle works (albums without it fall back to Apple Music).
          *
          * After you push, a GitHub Action (.github/workflows/save-covers.yml)
@@ -216,162 +222,189 @@
         const albums = [
             {
                 title: "Homeward Bound (Deluxe)",
+                year: 2013,
                 url: "https://music.apple.com/us/album/homeward-bound-deluxe/1452362723",
                 artwork: "album-covers/homeward-bound-deluxe.jpg",
                 spotify: "https://open.spotify.com/album/1WgjZiMPGXleoFRXLb8QXL"
             },
             {
                 title: "He Is Risen - EP",
+                year: 2014,
                 url: "https://music.apple.com/us/album/he-is-risen-ep/1458537525",
                 artwork: "album-covers/he-is-risen-ep.jpg",
                 spotify: "https://open.spotify.com/album/1w6XdycbNhCHpoyS0wFbsV"
             },
             {
                 title: "Let the Season In",
+                year: 2014,
                 url: "https://music.apple.com/us/album/let-the-season-in/1488958803",
                 artwork: "album-covers/let-the-season-in.jpg",
                 spotify: "https://open.spotify.com/album/7u67vcqNB4B9Ee6lxyZoHf"
             },
             {
                 title: "Keep Christmas With You",
+                year: 2015,
                 url: "https://music.apple.com/us/album/keep-christmas-with-you/1456135725",
                 artwork: "album-covers/keep-christmas-with-you.jpg",
                 spotify: "https://open.spotify.com/album/3dImkgZM8gGIzdBIiv2PDK"
             },
             {
                 title: "Handel's Messiah",
+                year: 2016,
                 url: "https://music.apple.com/us/album/handels-messiah/1484691782",
                 artwork: "album-covers/handel-s-messiah.jpg",
                 spotify: "https://open.spotify.com/album/3WXiU3Xvz8QrNMM9SsHOjq"
             },
             {
                 title: "Mormon Tabernacle Choir & Friends",
+                year: 2017,
                 url: "https://music.apple.com/us/album/mormon-tabernacle-choir-friends/1377600297",
                 artwork: "album-covers/mormon-tabernacle-choir-friends.jpg",
                 spotify: "https://open.spotify.com/album/1n2Ohu6OnPSxBeuuvwRRgI"
             },
             {
                 title: "O Come Little Children",
+                year: 2017,
                 url: "https://music.apple.com/us/album/o-come-little-children/1299778939",
                 artwork: "album-covers/o-come-little-children.jpg",
                 spotify: "https://open.spotify.com/album/0YSMUqjzBs5cRXQA56dYN5"
             },
             {
                 title: "Tree of Life: Sacred Music of Mack Wilberg",
+                year: 2018,
                 url: "https://music.apple.com/us/album/tree-of-life-sacred-music-of-mack-wilberg/1360340812",
                 artwork: "album-covers/tree-of-life-sacred-music-of-mack-wilberg.jpg",
                 spotify: "https://open.spotify.com/album/2FMb0OexzgNq9gDWQS1AOZ"
             },
             {
                 title: "A Merry Little Christmas",
+                year: 2018,
                 url: "https://music.apple.com/us/album/a-merry-little-christmas/1436966782",
                 artwork: "album-covers/a-merry-little-christmas.jpg",
                 spotify: "https://open.spotify.com/album/6MyTvjoYtasYWJ8kvdxjPS"
             },
             {
                 title: "Let Us All Press On: Hymns of Praise and Inspiration",
+                year: 2019,
                 url: "https://music.apple.com/us/album/let-us-all-press-on-hymns-of-praise-and-inspiration/1452638314",
                 artwork: "album-covers/let-us-all-press-on-hymns-of-praise-and-inspiration.jpg",
                 spotify: "https://open.spotify.com/album/5uD5GtIMeQLMYR4UlAtLs4"
             },
             {
                 title: "Slow Down (Live at Temple Square) - Single",
+                year: 2019,
                 url: "https://music.apple.com/us/album/slow-down-live-at-temple-square-single/1477151120",
                 artwork: "album-covers/slow-down-live-at-temple-square-single.jpg",
                 spotify: "https://open.spotify.com/album/0PnwRuYPUSgbdzWILv9M7G"
             },
             {
                 title: "Angels Among Us (feat. Kristin Chenoweth)",
+                year: 2019,
                 url: "https://music.apple.com/us/album/angels-among-us-feat-kristin-chenoweth/1481073836",
                 artwork: "album-covers/angels-among-us-feat-kristin-chenoweth.jpg",
                 spotify: "https://open.spotify.com/album/79rvWXhkXby4BMxFR0tp2g"
             },
             {
                 title: "When You Believe: A Night at the Movies - EP",
+                year: 2020,
                 url: "https://music.apple.com/us/album/when-you-believe-a-night-at-the-movies-ep/1508010866",
                 artwork: "album-covers/when-you-believe-a-night-at-the-movies-ep.jpg",
                 spotify: "https://open.spotify.com/album/1nmZasNl73QdSt1lGZdBBq"
             },
             {
                 title: "Christmas Day in the Morning",
+                year: 2020,
                 url: "https://music.apple.com/us/album/christmas-day-in-the-morning/1533425129",
                 artwork: "album-covers/christmas-day-in-the-morning.jpg",
                 spotify: "https://open.spotify.com/album/2g0TTgF51qQDQZyiRPPAda"
             },
             {
                 title: "Christmas Best",
+                year: 2021,
                 url: "https://music.apple.com/us/album/christmas-best/1588155473",
                 artwork: "album-covers/christmas-best.jpg",
                 spotify: "https://open.spotify.com/album/5QKjKlenhAxSh4HbKLOULU"
             },
             {
                 title: "O Holy Night: Christmas with The Tabernacle Choir & Orchestra at Temple Square",
+                year: 2022,
                 url: "https://music.apple.com/us/album/o-holy-night-christmas-with-the-tabernacle-choir/1644992978",
                 artwork: "album-covers/o-holy-night-christmas-with-the-tabernacle-choir-orchestra-a.jpg",
                 spotify: "https://open.spotify.com/album/4p0SQ6KNd6ietLC3SFZ0RU"
             },
             {
                 title: "Winter Morning",
+                year: 2022,
                 url: "https://music.apple.com/us/album/winter-morning/1649932789",
                 artwork: "album-covers/winter-morning.jpg",
                 spotify: "https://open.spotify.com/album/6ZsYYeyBnM93AI6SKREsvB"
             },
             {
                 title: "A Lullaby - Single",
+                year: 2023,
                 url: "https://music.apple.com/us/album/a-lullaby-single/1696981627",
                 artwork: "album-covers/a-lullaby-single.jpg",
                 spotify: "https://open.spotify.com/album/7ovaRETIT53UlOyhksgw8C"
             },
             {
                 title: "Season of Light: Christmas with the Tabernacle Choir and Orchestra at Temple Square",
+                year: 2023,
                 url: "https://music.apple.com/us/album/season-of-light-christmas-with-the-tabernacle/1709195450",
                 artwork: "album-covers/season-of-light-christmas-with-the-tabernacle-choir-and-orch.jpg",
                 spotify: "https://open.spotify.com/album/0nECS4iEBmV2zbbrgIMGv4"
             },
             {
                 title: "Christmas Songs",
+                year: 2023,
                 url: "https://music.apple.com/us/album/christmas-songs/1707085480",
                 artwork: "album-covers/christmas-songs.jpg",
                 spotify: "https://open.spotify.com/album/0sMsffrWHZtGjJxqddnYYk"
             },
             {
                 title: "The Mission / How Great Thou Art - Single",
+                year: 2023,
                 url: "https://music.apple.com/us/album/the-mission-how-great-thou-art-single/1893377404",
                 artwork: "album-covers/the-mission-how-great-thou-art-single.jpg",
                 spotify: "https://open.spotify.com/album/6o2DRTtznovJQ28FbpazJq"
             },
             {
                 title: "Wayfaring Stranger (Arr. Mack Wilberg) - Single",
+                year: 2023,
                 url: "https://music.apple.com/us/album/wayfaring-stranger-arr-mack-wilberg-single/1677857039",
                 artwork: "album-covers/wayfaring-stranger-arr-mack-wilberg-single.jpg",
                 spotify: "https://open.spotify.com/album/0ZUIyAAGMqGNBKKaJk4vJX"
             },
             {
                 title: "Tuya Es La Gloria (Arr. for Choir, Orchestra, Solo Cello, and Piano by Mack Wilberg) - Single",
+                year: 2023,
                 url: "https://music.apple.com/us/album/tuya-es-la-gloria-arr-for-choir-orchestra-solo-cello/1702718072",
                 artwork: "album-covers/tuya-es-la-gloria-arr-for-choir-orchestra-solo-cello-and-pia.jpg",
                 spotify: "https://open.spotify.com/album/6noGPvT1FO8MP3r1pkMlTS"
             },
             {
                 title: "Joy! Christmas with The Tabernacle Choir and Orchestra at Temple Square",
+                year: 2024,
                 url: "https://music.apple.com/us/album/joy-christmas-with-the-tabernacle-choir-and/1770619444",
                 artwork: "album-covers/joy-christmas-with-the-tabernacle-choir-and-orchestra-at-tem.jpg",
                 spotify: "https://open.spotify.com/album/6dOmS5I2POwuFXVkhTV62g"
             },
             {
                 title: "Hope of the Season",
+                year: 2025,
                 url: "https://music.apple.com/us/album/hope-of-the-season/1844663126",
                 artwork: "album-covers/hope-of-the-season.jpg",
                 spotify: "https://open.spotify.com/album/3j6F2DOHA3rdOfh19Hbun1"
             },
             {
                 title: "This New Day: Music of Reflection and Devotion",
+                year: 2026,
                 url: "https://music.apple.com/us/album/this-new-day-music-of-reflection-and-devotion/1888285324",
                 artwork: "album-covers/this-new-day-music-of-reflection-and-devotion.jpg",
                 spotify: "https://open.spotify.com/album/1ypK2cGx10rWe4b04M4PeP"
             },
             {
                 title: "Peace on Earth: Christmas with The Tabernacle Choir and Orchestra at Temple Square",
+                year: 2026,
                 url: "https://music.apple.com/us/album/peace-on-earth-christmas-with-the-tabernacle/6828487259",
                 artwork: "album-covers/peace-on-earth-christmas-with-the-tabernacle-choir-and-orche.jpg",
                 spotify: "https://open.spotify.com/album/3KRG2Iz7kJSsGmvciCpTbZ"
@@ -396,6 +429,12 @@
             const title = document.createElement('div');
             title.className = 'album-title';
             title.textContent = album.title;
+            if (album.year) {
+                const year = document.createElement('span');
+                year.className = 'album-year';
+                year.textContent = album.year;
+                title.append(' ', year);
+            }
 
             cover.appendChild(img);
             link.appendChild(cover);
