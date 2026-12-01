@@ -57,6 +57,42 @@
             background: rgba(200, 176, 120, 0.5);
             margin-top: 0.625rem;
         }
+        .service-toggle {
+            display: flex;
+            justify-content: center;
+            margin: 0 0 2.5rem;
+        }
+        .service-toggle .seg {
+            display: inline-flex;
+            padding: 4px;
+            gap: 4px;
+            border-radius: 999px;
+            background: rgba(17, 24, 39, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .service-toggle button {
+            appearance: none;
+            border: 0;
+            border-radius: 999px;
+            padding: 0.5rem 1.25rem;
+            font: inherit;
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.7);
+            background: transparent;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .service-toggle button:hover { color: #ffffff; }
+        .service-toggle button[aria-pressed="true"] {
+            background: #c8b078;
+            color: #1f2937;
+        }
+        .service-toggle button:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 2px;
+        }
         .album-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -143,6 +179,13 @@
             <div class="rule"></div>
         </header>
 
+        <div class="service-toggle">
+            <div class="seg" role="group" aria-label="Open albums in">
+                <button type="button" data-service="apple" aria-pressed="true">Apple Music</button>
+                <button type="button" data-service="spotify" aria-pressed="false">Spotify</button>
+            </div>
+        </div>
+
         <div id="album-grid" class="album-grid">
             <!-- Albums are rendered here by the script below -->
         </div>
@@ -151,7 +194,7 @@
     <footer class="footer">
         <img src="album-covers/tab-choir.jpg" alt="The Tabernacle Choir at Temple Square">
         <div class="caption">The Tabernacle Choir at Temple Square · <span id="album-count"></span> recordings</div>
-        <div class="credit">Album artwork © respective labels · Links open in Apple Music</div>
+        <div class="credit">Album artwork © respective labels · Links open in <span id="service-name">Apple Music</span></div>
     </footer>
 
     <script>
@@ -163,142 +206,171 @@
          *   2. Open https://itunes.apple.com/lookup?id=<ALBUM_ID> in a browser.
          *   3. Copy "collectionName" into title, and "artworkUrl100" into artwork,
          *      changing "100x100" in the artwork URL to "600x600".
+         *   4. Optional: add spotify: "https://open.spotify.com/album/<ID>" so the
+         *      Spotify toggle works (albums without it fall back to Apple Music).
          */
         const albums = [
             {
                 title: "Homeward Bound (Deluxe)",
                 url: "https://music.apple.com/us/album/homeward-bound-deluxe/1452362723",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/05/07/a8/0507a80c-a398-11b5-7529-9edd33c2912f/00028947919919.rgb.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/05/07/a8/0507a80c-a398-11b5-7529-9edd33c2912f/00028947919919.rgb.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/1WgjZiMPGXleoFRXLb8QXL"
             },
             {
                 title: "He Is Risen - EP",
                 url: "https://music.apple.com/us/album/he-is-risen-ep/1458537525",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/61/42/01/61420190-f135-4447-dfbd-a986230e513c/783027026627_1.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/61/42/01/61420190-f135-4447-dfbd-a986230e513c/783027026627_1.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/1w6XdycbNhCHpoyS0wFbsV"
             },
             {
                 title: "Let the Season In",
                 url: "https://music.apple.com/us/album/let-the-season-in/1488958803",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/c4/06/61/c406612b-cc7b-9f9d-63b9-35a265d91295/783027039023_1.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/c4/06/61/c406612b-cc7b-9f9d-63b9-35a265d91295/783027039023_1.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/7u67vcqNB4B9Ee6lxyZoHf"
             },
             {
                 title: "Keep Christmas With You",
                 url: "https://music.apple.com/us/album/keep-christmas-with-you/1456135725",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/19/c2/31/19c231ef-2203-906c-0e7f-7a982124277a/783027029024_1.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/19/c2/31/19c231ef-2203-906c-0e7f-7a982124277a/783027029024_1.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/3dImkgZM8gGIzdBIiv2PDK"
             },
             {
                 title: "Handel's Messiah",
                 url: "https://music.apple.com/us/album/handels-messiah/1484691782",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/7f/51/a8/7f51a8b8-45c9-d94c-f058-5c787ba2eab7/783027030921_1.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/7f/51/a8/7f51a8b8-45c9-d94c-f058-5c787ba2eab7/783027030921_1.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/3WXiU3Xvz8QrNMM9SsHOjq"
             },
             {
                 title: "Mormon Tabernacle Choir & Friends",
                 url: "https://music.apple.com/us/album/mormon-tabernacle-choir-friends/1377600297",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/55/71/b6/5571b680-d5a0-f1fe-d7c1-056d41041b77/783027022025_1.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/55/71/b6/5571b680-d5a0-f1fe-d7c1-056d41041b77/783027022025_1.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/1n2Ohu6OnPSxBeuuvwRRgI"
             },
             {
                 title: "O Come Little Children",
                 url: "https://music.apple.com/us/album/o-come-little-children/1299778939",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/73/7a/8b/737a8b75-425e-cba0-3f56-af307805b8ba/783027032925_1.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/73/7a/8b/737a8b75-425e-cba0-3f56-af307805b8ba/783027032925_1.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/0YSMUqjzBs5cRXQA56dYN5"
             },
             {
                 title: "Tree of Life: Sacred Music of Mack Wilberg",
                 url: "https://music.apple.com/us/album/tree-of-life-sacred-music-of-mack-wilberg/1360340812",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/29/e7/32/29e732e2-1346-b278-903e-052956405a37/783027033427_1.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/29/e7/32/29e732e2-1346-b278-903e-052956405a37/783027033427_1.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/2FMb0OexzgNq9gDWQS1AOZ"
             },
             {
                 title: "A Merry Little Christmas",
                 url: "https://music.apple.com/us/album/a-merry-little-christmas/1436966782",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/3f/7d/63/3f7d6364-b42c-03b5-c88b-5a918ae04d77/783027034424_1.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/3f/7d/63/3f7d6364-b42c-03b5-c88b-5a918ae04d77/783027034424_1.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/6MyTvjoYtasYWJ8kvdxjPS"
             },
             {
                 title: "Let Us All Press On: Hymns of Praise and Inspiration",
                 url: "https://music.apple.com/us/album/let-us-all-press-on-hymns-of-praise-and-inspiration/1452638314",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/20/8f/28/208f283a-c964-b4bc-e9b9-48a04ce87572/783027036121_1.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/20/8f/28/208f283a-c964-b4bc-e9b9-48a04ce87572/783027036121_1.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/5uD5GtIMeQLMYR4UlAtLs4"
             },
             {
                 title: "Slow Down (Live at Temple Square) - Single",
                 url: "https://music.apple.com/us/album/slow-down-live-at-temple-square-single/1477151120",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/93/ab/33/93ab3348-2609-4669-2105-a5efff55cfe2/194491237868.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/93/ab/33/93ab3348-2609-4669-2105-a5efff55cfe2/194491237868.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/0PnwRuYPUSgbdzWILv9M7G"
             },
             {
                 title: "Angels Among Us (feat. Kristin Chenoweth)",
                 url: "https://music.apple.com/us/album/angels-among-us-feat-kristin-chenoweth/1481073836",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/32/58/2d/32582d4a-4e81-bfe2-2c0c-7e88a56b473d/783027037821_1.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/32/58/2d/32582d4a-4e81-bfe2-2c0c-7e88a56b473d/783027037821_1.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/79rvWXhkXby4BMxFR0tp2g"
             },
             {
                 title: "When You Believe: A Night at the Movies - EP",
                 url: "https://music.apple.com/us/album/when-you-believe-a-night-at-the-movies-ep/1508010866",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/1e/e4/5f/1ee45f91-6f89-3a12-55a4-8693e8b832ac/783027039221_1.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/1e/e4/5f/1ee45f91-6f89-3a12-55a4-8693e8b832ac/783027039221_1.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/1nmZasNl73QdSt1lGZdBBq"
             },
             {
                 title: "Christmas Day in the Morning",
                 url: "https://music.apple.com/us/album/christmas-day-in-the-morning/1533425129",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/41/05/3d/41053d95-7aa6-c7d4-d7be-6b510a3b5d76/783027728279_1.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/41/05/3d/41053d95-7aa6-c7d4-d7be-6b510a3b5d76/783027728279_1.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/2g0TTgF51qQDQZyiRPPAda"
             },
             {
                 title: "Christmas Best",
                 url: "https://music.apple.com/us/album/christmas-best/1588155473",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/01/f3/94/01f39439-92c8-736a-7319-c8f8a1f8d025/783027041620_1.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/01/f3/94/01f39439-92c8-736a-7319-c8f8a1f8d025/783027041620_1.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/5QKjKlenhAxSh4HbKLOULU"
             },
             {
                 title: "O Holy Night: Christmas with The Tabernacle Choir & Orchestra at Temple Square",
                 url: "https://music.apple.com/us/album/o-holy-night-christmas-with-the-tabernacle-choir/1644992978",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/a7/4b/f6/a74bf61c-4d18-5d5c-5319-7952ad90914b/783027045628.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/a7/4b/f6/a74bf61c-4d18-5d5c-5319-7952ad90914b/783027045628.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/4p0SQ6KNd6ietLC3SFZ0RU"
             },
             {
                 title: "Winter Morning",
                 url: "https://music.apple.com/us/album/winter-morning/1649932789",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/b9/be/e9/b9bee9ac-879f-0a57-e517-0792294fb437/197187176571.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/b9/be/e9/b9bee9ac-879f-0a57-e517-0792294fb437/197187176571.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/6ZsYYeyBnM93AI6SKREsvB"
             },
             {
                 title: "A Lullaby - Single",
                 url: "https://music.apple.com/us/album/a-lullaby-single/1696981627",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/3c/c7/09/3cc70979-af56-87dd-fd4b-7c61326ccd84/783027048728.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/3c/c7/09/3cc70979-af56-87dd-fd4b-7c61326ccd84/783027048728.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/7ovaRETIT53UlOyhksgw8C"
             },
             {
                 title: "Season of Light: Christmas with the Tabernacle Choir and Orchestra at Temple Square",
                 url: "https://music.apple.com/us/album/season-of-light-christmas-with-the-tabernacle/1709195450",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/5d/9a/39/5d9a396b-8cbd-2667-f076-7bb6c876af98/783027049220.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/5d/9a/39/5d9a396b-8cbd-2667-f076-7bb6c876af98/783027049220.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/0nECS4iEBmV2zbbrgIMGv4"
             },
             {
                 title: "Christmas Songs",
                 url: "https://music.apple.com/us/album/christmas-songs/1707085480",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/4b/8d/ea/4b8deafe-5e07-2b6a-79f5-63c1456ea1f7/23CRGIM36824.rgb.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/4b/8d/ea/4b8deafe-5e07-2b6a-79f5-63c1456ea1f7/23CRGIM36824.rgb.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/0sMsffrWHZtGjJxqddnYYk"
             },
             {
                 title: "The Mission / How Great Thou Art - Single",
                 url: "https://music.apple.com/us/album/the-mission-how-great-thou-art-single/1893377404",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3c/f8/c0/3cf8c0de-dde6-aca2-24cc-21a7969e3fd2/00792755004746_Cover.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3c/f8/c0/3cf8c0de-dde6-aca2-24cc-21a7969e3fd2/00792755004746_Cover.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/6o2DRTtznovJQ28FbpazJq"
             },
             {
                 title: "Wayfaring Stranger (Arr. Mack Wilberg) - Single",
                 url: "https://music.apple.com/us/album/wayfaring-stranger-arr-mack-wilberg-single/1677857039",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/65/96/c1/6596c115-29d1-0ec5-2937-9ed317c719d9/783027047226.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/65/96/c1/6596c115-29d1-0ec5-2937-9ed317c719d9/783027047226.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/0ZUIyAAGMqGNBKKaJk4vJX"
             },
             {
                 title: "Tuya Es La Gloria (Arr. for Choir, Orchestra, Solo Cello, and Piano by Mack Wilberg) - Single",
                 url: "https://music.apple.com/us/album/tuya-es-la-gloria-arr-for-choir-orchestra-solo-cello/1702718072",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/1e/35/2e/1e352e10-e09f-7a2f-9649-47c9559269d8/783027047325.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/1e/35/2e/1e352e10-e09f-7a2f-9649-47c9559269d8/783027047325.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/6noGPvT1FO8MP3r1pkMlTS"
             },
             {
                 title: "Joy! Christmas with The Tabernacle Choir and Orchestra at Temple Square",
                 url: "https://music.apple.com/us/album/joy-christmas-with-the-tabernacle-choir-and/1770619444",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/43/5d/ee/435dee64-8eaf-cf3a-854d-e324a1607737/783027051223.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/43/5d/ee/435dee64-8eaf-cf3a-854d-e324a1607737/783027051223.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/6dOmS5I2POwuFXVkhTV62g"
             },
             {
                 title: "Hope of the Season",
                 url: "https://music.apple.com/us/album/hope-of-the-season/1844663126",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4a/81/11/4a8111ec-eb5e-9416-b1d9-645b8b8bdf37/783027041781.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4a/81/11/4a8111ec-eb5e-9416-b1d9-645b8b8bdf37/783027041781.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/3j6F2DOHA3rdOfh19Hbun1"
             },
             {
                 title: "This New Day: Music of Reflection and Devotion",
                 url: "https://music.apple.com/us/album/this-new-day-music-of-reflection-and-devotion/1888285324",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/51/81/5b/51815be0-164c-37c8-8d02-9428823a90d0/ticket.cdhmhtsd.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/51/81/5b/51815be0-164c-37c8-8d02-9428823a90d0/ticket.cdhmhtsd.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/1ypK2cGx10rWe4b04M4PeP"
             },
             {
                 title: "Peace on Earth: Christmas with The Tabernacle Choir and Orchestra at Temple Square",
                 url: "https://music.apple.com/us/album/peace-on-earth-christmas-with-the-tabernacle/6828487259",
-                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c6/bf/1e/c6bf1ef7-abef-f4d0-67a9-167eb9399ebc/783027045970.jpg/600x600bb.jpg"
+                artwork: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c6/bf/1e/c6bf1ef7-abef-f4d0-67a9-167eb9399ebc/783027045970.jpg/600x600bb.jpg",
+                spotify: "https://open.spotify.com/album/3KRG2Iz7kJSsGmvciCpTbZ"
             }
         ];
 
@@ -328,8 +400,32 @@
         }
 
         const albumGrid = document.getElementById('album-grid');
-        albums.forEach(album => albumGrid.appendChild(createAlbumElement(album)));
+        const links = albums.map(album => {
+            const el = createAlbumElement(album);
+            albumGrid.appendChild(el);
+            return el;
+        });
         document.getElementById('album-count').textContent = albums.length;
+
+        // Apple Music / Spotify toggle (choice remembered in this browser)
+        const serviceNames = { apple: 'Apple Music', spotify: 'Spotify' };
+        const buttons = document.querySelectorAll('.service-toggle button');
+
+        function setService(service) {
+            links.forEach((el, i) => {
+                const album = albums[i];
+                el.href = (service === 'spotify' && album.spotify) ? album.spotify : album.url;
+            });
+            buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.service === service)));
+            document.getElementById('service-name').textContent = serviceNames[service];
+            try { localStorage.setItem('albumService', service); } catch (e) {}
+        }
+
+        buttons.forEach(b => b.addEventListener('click', () => setService(b.dataset.service)));
+
+        let saved = 'apple';
+        try { saved = localStorage.getItem('albumService') || 'apple'; } catch (e) {}
+        setService(serviceNames[saved] ? saved : 'apple');
     </script>
 </body>
 </html>
