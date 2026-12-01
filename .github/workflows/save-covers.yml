@@ -1,0 +1,66 @@
+# Saves album artwork into album-covers/ so the site doesn't depend on Apple's image server.
+#
+# Runs whenever index.html changes. Any album whose artwork is still a remote URL
+# (e.g. a new album pasted in from Apple Music) gets its image downloaded into
+# album-covers/, and index.html is updated to point at the local copy.
+name: Save album covers
+
+on:
+  push:
+    branches: [main]
+    paths: [index.html, .github/workflows/save-covers.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  save-covers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download remote artwork and rewrite index.html
+        run: |
+          python3 - <<'EOF'
+          import re, urllib.request, pathlib
+
+          html_path = pathlib.Path("index.html")
+          html = html_path.read_text()
+          out_dir = pathlib.Path("album-covers")
+          out_dir.mkdir(exist_ok=True)
+
+          block = re.compile(r'title: "((?:[^"\\]|\\.)*)",((?:(?!title:).)*?)artwork: "(https?://[^"]+)"', re.S)
+
+          def slug(s):
+              return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:60]
+
+          def replace(m):
+              title, middle, url = m.group(1), m.group(2), m.group(3)
+              name = slug(title) + ".jpg"
+              dest = out_dir / name
+              n = 2
+              while dest.exists():
+                  dest = out_dir / f"{slug(title)}-{n}.jpg"; n += 1
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              data = urllib.request.urlopen(req, timeout=60).read()
+              if len(data) < 5000 or data[:2] != b"\xff\xd8":
+                  raise SystemExit(f"Unexpected image data for {title}: {url}")
+              dest.write_bytes(data)
+              print(f"saved {dest} ({len(data)//1024} KB)")
+              return f'title: "{title}",{middle}artwork: "{dest.as_posix()}"'
+
+          html_path.write_text(block.sub(replace, html))
+          EOF
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add album-covers index.html
+          if git diff --cached --quiet; then
+            echo "No remote artwork to save."
+          else
+            git commit -m "Save album covers locally"
+            git push
+          fi

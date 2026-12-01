@@ -208,6 +208,10 @@
          *      changing "100x100" in the artwork URL to "600x600".
          *   4. Optional: add spotify: "https://open.spotify.com/album/<ID>" so the
          *      Spotify toggle works (albums without it fall back to Apple Music).
+         *
+         * After you push, a GitHub Action (.github/workflows/save-covers.yml)
+         * downloads any remote artwork into album-covers/ and points the album at
+         * the local copy, so the site doesn't depend on Apple's image server.
          */
         const albums = [
             {
